@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<nav>
+  <h2>MUTHU</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<section class="contact-section fade-in">
+  <h1 class="section-title">Contact Me</h1>
+
+  <div class="contact-wrapper">
+    <form class="contact-box" id="contact-form">
+      <input type="text" name="user_name" placeholder="Your Name" required>
+      <input type="email" name="user_email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <div id="success-tick">✅ Message Sent!</div>
+    </form>
+  </div>
+</section>
+
+<!-- EmailJS SDK --><!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+  emailjs.init("QYbqAXy3FjMN-hiMw");
+
+  const form = document.getElementById("contact-form");
+  const successTick = document.getElementById("success-tick");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    emailjs.sendForm("service_tfur16u", "template_fedcqib", this)
+      .then(() => {
+        successTick.classList.add("show");
+        form.reset();
+
+        setTimeout(() => {
+          successTick.classList.remove("show");
+        }, 3000);
+      })
+      .catch((error) => {
+        alert("Oops... something went wrong ❌\n" + JSON.stringify(error));
+        console.log(error);
+      });
+  });
+</script>
+
+</script>
+
+</body>
+</html>
+
